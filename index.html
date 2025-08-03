@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U=U Chatbot - Undetectable = Untransmittable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --accent: #4CAF50;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .hero-text {
+            color: white;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .chat-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        
+        .chat-header p {
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #f9f9f9;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 15px;
+            border-radius: 18px;
+            line-height: 1.5;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .bot-message {
+            background: #e3f2fd;
+            border-radius: 18px 18px 18px 4px;
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            background: #d1e7dd;
+            border-radius: 18px 18px 4px 18px;
+            align-self: flex-end;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .chat-input input:focus {
+            border-color: var(--primary);
+        }
+        
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input button:hover {
+            background: var(--secondary);
+            transform: rotate(10deg);
+        }
+        
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 15px 15px;
+            background: white;
+        }
+        
+        .quick-reply {
+            background: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-reply:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .suggested-title {
+            font-size: 0.9rem;
+            color: #666;
+            padding: 15px 15px 5px;
+            background: white;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #aaa;
+            border-radius: 50%;
+            margin: 0 3px;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links li {
+            margin: 0 1rem;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            margin-top: 1.5rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin: 0 0.75rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .chat-container {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="logo-text">U=<span>U</span></div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#about">About U=U</a></li>
+                <li><a href="#science">The Science</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Chatbot -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Undetectable = Untransmittable</h1>
+                <p>Chat with our assistant to understand how effective HIV treatment prevents transmission. Get accurate information about U=U in a supportive environment.</p>
+                <div class="hero-btns">
+                    <a href="#chatbot" class="btn btn-primary">Start Chatting</a>
+                    <a href="#science" class="btn btn-outline">Learn the Science</a>
+                </div>
+            </div>
+            
+            <div class="chat-container" id="chatbot">
+                <div class="chat-header">
+                    <h2>U=U Information Assistant</h2>
+                    <p>Ask me anything about HIV prevention and treatment</p>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">
+                        Hi there! I'm here to provide information about U=U (Undetectable = Untransmittable). I can explain what it means, how HIV treatment works, and answer your questions about prevention. How can I help you today?
+                    </div>
+                </div>
+                
+                <div class="suggested-title">Common questions:</div>
+                <div class="quick-replies">
+                    <button class="quick-reply" onclick="sendMessage(this)">What is U=U?</button>
+                    <button class="quick-reply" onclick="sendMessage(this)">Is U=U scientifically proven?</button>
+                    <button class="quick-reply" onclick="sendMessage(this)">How do I become undetectable?</button>
+                    <button class="quick-reply" onclick="sendMessage(this)">Can I transmit HIV if undetectable?</button>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Type your question about U=U..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendUserMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>U=U Chatbot provides educational information about HIV prevention. This is not medical advice.</p>
+            
+            <ul class="footer-links">
+                <li><a href="https://www.preventionaccess.org/" target="_blank">U=U Campaign</a></li>
+                <li><a href="https://www.cdc.gov/hiv/" target="_blank">CDC HIV Resources</a></li>
+                <li><a href="https://www.who.int/hiv" target="_blank">WHO HIV Program</a></li>
+                <li><a href="https://www.hiv.gov/" target="_blank">HIV.gov</a></li>
+            </ul>
+            
+            <div class="copyright">
+                &copy; 2023 U=U Education Initiative. This chatbot provides general information about HIV prevention.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        
+        // Responses database
+        const responses = {
+            "greeting": [
+                "Hello! How can I assist you with U=U today?", 
+                "Hi there! What would you like to know about U=U?"
+            ],
+            "what": [
+                "U=U stands for Undetectable = Untransmittable. This means that people with HIV who maintain an undetectable viral load through consistent antiretroviral therapy (ART) cannot sexually transmit HIV to others.", 
+                "U=U is a scientifically proven concept that when HIV is undetectable in blood tests, it's untransmittable through sexual contact."
+            ],
+            "science": [
+                "U=U is supported by multiple large studies including the PARTNER studies which followed thousands of couples. These studies found ZERO HIV transmissions when the HIV-positive partner had an undetectable viral load.", 
+                "The science behind U=U is robust. Studies like PARTNER 1 & 2, HPTN 052, and Opposites Attract all confirmed that people with undetectable viral loads do not transmit HIV sexually."
+            ],
+            "how": [
+                "To become undetectable: 1) Get on antiretroviral therapy (ART), 2) Take medication as prescribed daily, 3) Get regular viral load tests. Most people achieve undetectable status within 3-6 months of consistent treatment.", 
+                "Becoming undetectable requires consistent HIV treatment. Work with your healthcare provider to start ART, take it daily as prescribed, and monitor your viral load through regular blood tests."
+            ],
+            "transmission": [
+                "No, you cannot transmit HIV if you are undetectable. Multiple studies with thousands of couples found zero transmissions when the HIV-positive partner had an undetectable viral load.", 
+                "When viral load is undetectable, HIV cannot be transmitted through sex. This is true for all types of sexual contact, including without condoms."
+            ],
+            "testing": [
+                "For viral load monitoring, it's recommended to test every 3-6 months once you're stable on treatment. Regular testing confirms you remain undetectable.", 
+                "HIV testing frequency depends on your situation. For viral load monitoring, every 3-6 months is standard. For HIV screening, it depends on your risk factors."
+            ],
+            "stis": [
+                "While U=U prevents HIV transmission, it doesn't protect against other STIs. Condoms and regular STI testing are still important for comprehensive sexual health.", 
+                "U=U only applies to HIV. Other STIs like chlamydia, gonorrhea, and syphilis can still be transmitted. Regular testing and protection are recommended."
+            ],
+            "resources": [
+                "Helpful resources: Prevention Access Campaign (preventionaccess.org), CDC HIV Resources (cdc.gov/hiv), HIV.gov, TheBody.com, and your local health department.", 
+                "Support options: Local HIV clinics, Planned Parenthood, LGBT centers, and online communities like TheBody.com or POZ Forums."
+            ],
+            "default": [
+                "I'm not sure I understand. Could you rephrase your question? You can ask about U=U, HIV treatment, transmission risks, or testing.", 
+                "I'm here to talk about U=U and HIV prevention. Try asking about what U=U means, how treatment works, or transmission risks."
+            ]
+        };
+        
+        // Add message to chat
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // Show typing indicator
+        function simulateTyping() {
+            const typingDiv = document.createElement('div');
+            typingDiv.classList.add('typing-indicator');
+            typingDiv.innerHTML = `
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return typingDiv;
+        }
+        
+        // Get appropriate response
+        function getResponse(message) {
+            message = message.toLowerCase();
+            
+            if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+                return responses.greeting[Math.floor(Math.random() * responses.greeting.length)];
+            }
+            if (message.includes('what') && (message.includes('u=u') || message.includes('undetectable'))) {
+                return responses.what[Math.floor(Math.random() * responses.what.length)];
+            }
+            if (message.includes('science') || message.includes('proven') || message.includes('evidence') || message.includes('study')) {
+                return responses.science[Math.floor(Math.random() * responses.science.length)];
+            }
+            if (message.includes('how') && (message.includes('become') || message.includes('achieve') || message.includes('get'))) {
+                return responses.how[Math.floor(Math.random() * responses.how.length)];
+            }
+            if (message.includes('transmit') || message.includes('pass') || message.includes('spread') || message.includes('risk')) {
+                return responses.transmission[Math.floor(Math.random() * responses.transmission.length)];
+            }
+            if (message.includes('test') || message.includes('how often')) {
+                return responses.testing[Math.floor(Math.random() * responses.testing.length)];
+            }
+            if (message.includes('sti') || message.includes('std') || message.includes('other infection')) {
+                return responses.stis[Math.floor(Math.random() * responses.stis.length)];
+            }
+            if (message.includes('resource') || message.includes('support') || message.includes('help') || message.includes('where')) {
+                return responses.resources[Math.floor(Math.random() * responses.resources.length)];
+            }
+            
+            return responses.default[Math.floor(Math.random() * responses.default.length)];
+        }
+        
+        // Send user message from input
+        function sendUserMessage() {
+            const message = userInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                userInput.value = '';
+                
+                const typing = simulateTyping();
+                
+                setTimeout(() => {
+                    chatMessages.removeChild(typing);
+                    const response = getResponse(message);
+                    addMessage(response);
+                }, 1500);
+            }
+        }
+        
+        // Send message from quick reply button
+        function sendMessage(button) {
+            const message = button.textContent;
+            addMessage(message, true);
+            
+            const typing = simulateTyping();
+            
+            setTimeout(() => {
+                chatMessages.removeChild(typing);
+                const response = getResponse(message);
+                addMessage(response);
+            }, 1500);
+        }
+        
+        // Handle Enter key press
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendUserMessage();
+            }
+        }
+        
+        // Initial bot message after a short delay
+        setTimeout(() => {
+            addMessage("You can ask me questions like: 'What does U=U mean?' or 'Can I transmit HIV if I'm undetectable?'");
+        }, 2000);
+    </script>
+</body>
+</html>
